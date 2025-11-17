@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Pemasangan WiFi - Flaz Net</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #0066ff;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 550px;
+            background: white;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #0066ff;
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #0066ff;
+            border: none;
+            color: white;
+            font-size: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #004fcc;
+        }
+
+        .paket-box {
+            padding: 15px;
+            background: #eef4ff;
+            border-left: 5px solid #0066ff;
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+
+    </style>
+
+    <script>
+        function kirimWhatsapp() {
+            let nama = document.getElementById("nama").value;
+            let alamat = document.getElementById("alamat").value;
+            let hp = document.getElementById("hp").value;
+            let paket = document.getElementById("paket").value;
+
+            if (nama === "" || alamat === "" || hp === "") {
+                alert("Semua data wajib diisi!");
+                return;
+            }
+
+            let pesan = `Halo Admin Flaz Net, saya ingin mendaftar pemasangan WiFi.%0A%0A` +
+                        `Nama: ${nama}%0A` +
+                        `Alamat: ${alamat}%0A` +
+                        `No HP: ${hp}%0A%0A` +
+                        `Paket yang dipilih: ${paket}`;
+
+            let url = `https://wa.me/6285814891488?text=${pesan}`;
+            window.open(url, "_blank");
+        }
+    </script>
+
+</head>
+<body>
+
+<header>Flaz Net – Pendaftaran Pemasangan WiFi</header>
+
+<div class="container">
+    <h2>Formulir Pendaftaran</h2>
+
+    <div class="paket-box">
+        <b>Daftar Harga Paket WiFi Flaz Net:</b><br><br>
+        • 10 Mbps – Rp149.000/bulan<br>
+        • 20 Mbps – Rp199.000/bulan<br>
+        • 50 Mbps – Rp299.000/bulan<br>
+        • 100 Mbps – Rp399.000/bulan
+    </div>
+
+    <label>Nama Lengkap</label>
+    <input type="text" id="nama" placeholder="Masukkan nama Anda">
+
+    <label>Alamat Lengkap</label>
+    <input type="text" id="alamat" placeholder="Masukkan alamat pemasangan">
+
+    <label>No. HP</label>
+    <input type="text" id="hp" placeholder="Masukkan nomor WhatsApp">
+
+    <label>Pilih Paket Internet</label>
+    <select id="paket">
+        <option value="Flaz Net 10 Mbps – Rp149.000/bulan">10 Mbps – Rp149.000/bulan</option>
+        <option value="Flaz Net 20 Mbps – Rp199.000/bulan">20 Mbps – Rp199.000/bulan</option>
+        <option value="Flaz Net 50 Mbps – Rp299.000/bulan">50 Mbps – Rp299.000/bulan</option>
+        <option value="Flaz Net 100 Mbps – Rp399.000/bulan">100 Mbps – Rp399.000/bulan</option>
+    </select>
+
+    <button onclick="kirimWhatsapp()">Daftar Sekarang</button>
+</div>
+
+</body>
+</html>
